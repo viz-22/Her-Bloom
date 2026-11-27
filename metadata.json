@@ -1,0 +1,6 @@
+{
+  "name": "HerBloom",
+  "description": "Your cycle, your feelings, your little moments of care. A private women's menstrual wellness, emotional journal, relaxation, and self-care companion.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

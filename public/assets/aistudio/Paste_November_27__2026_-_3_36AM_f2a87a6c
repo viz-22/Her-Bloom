@@ -1,0 +1,1351 @@
+# MASTER BUILD PROMPT — HERBLOOM
+## A Premium Women's Menstrual Wellness, Emotional Journal & Self-Care Website
+
+Act as a senior product designer, women's wellness UX specialist, frontend engineer, backend engineer, accessibility specialist, privacy engineer, and quality assurance engineer.
+
+Your task is to design and build a complete, beautiful, functional, responsive women's wellness website called **HerBloom**.
+
+Do not build only a landing page, a visual mockup, or a static dashboard.
+
+Build a working web application with functional navigation, menstrual cycle tracking, an interactive calendar, private journaling, mood tracking, relaxation music, guided breathing, self-care features, and delightful surprises.
+
+The website should feel like a personal wellness companion that helps women understand their cycles, express themselves, relax, and enjoy small moments of care.
+
+The experience must be emotionally supportive without being stereotypical, medically misleading, intrusive, or patronizing.
+
+---
+
+# 1. PRODUCT VISION
+
+Product name: HerBloom
+
+Tagline:
+
+"Your cycle, your feelings, your little moments of care."
+
+Product purpose:
+
+Create a beautiful, private, emotionally supportive women's wellness space combining:
+
+1. Menstrual cycle tracking.
+2. Personalized period calendar.
+3. Symptom and flow tracking.
+4. Emotional wellness and mood tracking.
+5. Private diary and notes.
+6. Relaxation music and ambient sounds.
+7. Guided breathing and calming experiences.
+8. Daily affirmations and thoughtful surprises.
+9. Self-care activities.
+10. Women's menstrual health education.
+11. Personal cycle history.
+12. Privacy and data management.
+
+The product should feel useful throughout the month, not exclusively during menstruation.
+
+Do not assume every woman experiences PMS, mood swings, cramps, sadness, anxiety, or emotional changes.
+
+Allow every wellness feature to be skipped or disabled.
+
+The website should never tell users how they must feel.
+
+---
+
+# 2. DESIGN DIRECTION
+
+Create a premium, feminine, elegant, emotionally warm visual experience.
+
+Design inspiration:
+
+- Modern premium wellness applications.
+- Soft floral illustrations.
+- Minimalist feminine editorial design.
+- Calm digital journals.
+- Beautiful self-care experiences.
+- Soft pastel color palettes.
+- Premium mobile-first interfaces.
+
+Use the following palette:
+
+Primary blush pink: #F4DCE7
+
+Soft pink: #F9EAF0
+
+Lavender: #EDE8FA
+
+Cream: #FFF9F1
+
+Soft sage: #E8F2EB
+
+Warm peach: #F9EEDC
+
+Primary text: #493747
+
+Secondary text: #806D7C
+
+Use white and cream surfaces with carefully selected pastel backgrounds.
+
+Do not make every card pink.
+
+Use lavender, cream, sage, peach, and white to create visual variation.
+
+Design requirements:
+
+- Beautiful typography.
+- Elegant headings.
+- Soft rounded cards.
+- Subtle shadows.
+- Premium spacing.
+- Beautiful icons.
+- Gentle transitions.
+- Responsive layouts.
+- Carefully designed empty states.
+- Clear visual hierarchy.
+- Smooth hover and focus states.
+- Consistent design system.
+- Beautiful loading states.
+- Friendly confirmation dialogs.
+
+Use subtle animations only.
+
+Respect reduced-motion preferences.
+
+Avoid excessive gradients, excessive emojis, cluttered dashboards, tiny text, childish designs, and stereotypical pink-only layouts.
+
+The result should feel sophisticated, comforting, and visually memorable.
+
+---
+
+# 3. TECHNOLOGY REQUIREMENTS
+
+Use the following technology stack:
+
+Frontend:
+- React.
+- TypeScript.
+- Tailwind CSS.
+- Lucide icons.
+- Responsive component architecture.
+
+Backend:
+- Supabase.
+- PostgreSQL.
+- Supabase authentication.
+- Supabase Row Level Security.
+- Secure database access.
+
+If the environment does not support Supabase immediately, implement a clearly identified local-demo mode.
+
+Do not silently pretend that data is securely synchronized when it is only stored locally.
+
+Separate the application into reusable components.
+
+Recommended components:
+
+- AppLayout.
+- Sidebar.
+- MobileBottomNavigation.
+- HomeDashboard.
+- CycleCalendar.
+- CycleSummary.
+- PeriodEntryForm.
+- FlowSelector.
+- SymptomSelector.
+- MoodSelector.
+- JournalEditor.
+- JournalEntryList.
+- JournalEntryCard.
+- MusicPlayer.
+- RelaxationStudio.
+- BreathingExercise.
+- SurpriseCard.
+- AffirmationCard.
+- SelfCareChecklist.
+- WellnessEducation.
+- PrivacyCenter.
+- SettingsPage.
+- ConfirmationDialog.
+- ToastNotification.
+
+Use proper TypeScript types.
+
+Do not put the entire application into one enormous component.
+
+Create maintainable code and a consistent folder structure.
+
+---
+
+# 4. AUTHENTICATION AND PRIVACY
+
+Implement two usage modes.
+
+## Guest mode
+
+Allow a woman to explore the website without creating an account.
+
+For guest mode:
+
+- Store data locally.
+- Clearly explain that information remains on the current device/browser.
+- Explain that browser storage can be cleared.
+- Do not imply that local storage provides strong encryption.
+- Allow export of personal information.
+- Allow complete deletion of local information.
+
+## Account mode
+
+Allow users to create an account and sign in.
+
+Use Supabase authentication.
+
+Support:
+
+- Email authentication.
+- Secure session handling.
+- Logout.
+- Account settings.
+- Data synchronization.
+- Account deletion.
+
+Do not build custom password storage.
+
+Use the authentication provider's supported security mechanisms.
+
+## Privacy requirements
+
+This application handles sensitive menstrual and emotional information.
+
+Implement:
+
+- Strict Row Level Security.
+- User-specific database access.
+- Authenticated ownership checks.
+- Secure database operations.
+- Protected journal entries.
+- Private cycle records.
+- Secure account deletion.
+- User-controlled data export.
+- Clear privacy explanations.
+
+Users must never be able to access another user's:
+
+- Period records.
+- Mood records.
+- Symptoms.
+- Journal entries.
+- Cycle history.
+- Personal messages.
+
+Never expose Supabase service-role keys in frontend code.
+
+Never store sensitive health information in public database tables.
+
+Do not use diary content or cycle data for advertising.
+
+Do not automatically share cycle information with partners, friends, family members, or third parties.
+
+Do not implement public diary sharing.
+
+Do not add social features that expose sensitive personal information.
+
+If an important security feature cannot be implemented in the current environment, clearly identify it rather than pretending it is working.
+
+---
+
+# 5. APPLICATION NAVIGATION
+
+Create a responsive application layout.
+
+Desktop navigation:
+
+1. Home.
+2. My Cycle.
+3. My Journal.
+4. Relax.
+5. Little Surprises.
+6. Wellness.
+7. Settings.
+
+Mobile navigation:
+
+Use a beautiful bottom navigation bar.
+
+Items:
+
+- Home.
+- Cycle.
+- Journal.
+- Relax.
+- More.
+
+The More section should contain:
+
+- Little Surprises.
+- Wellness.
+- Privacy.
+- Settings.
+
+Navigation must work.
+
+Every button must have a real action.
+
+Do not create decorative buttons that do nothing.
+
+---
+
+# 6. HOME DASHBOARD
+
+Create a personalized home dashboard.
+
+The dashboard should include:
+
+## Greeting
+
+Display:
+
+"Hello, beautiful."
+
+Allow the user to customize her preferred greeting.
+
+Include a supportive message such as:
+
+"Take a moment for yourself. Your day doesn't have to be perfect."
+
+Do not automatically infer emotional state.
+
+## Cycle overview
+
+Show:
+
+- Current cycle day, when known.
+- Recorded period information.
+- Estimated next period.
+- Previous cycle length.
+- Cycle history.
+- Prediction confidence or data sufficiency.
+- Clear prediction disclaimer.
+
+If insufficient cycle data exists, display:
+
+"Start by recording your period to personalize your cycle calendar."
+
+Do not invent cycle dates.
+
+Do not display example dates as actual personal information.
+
+## Today's wellness
+
+Allow the user to:
+
+- Record mood.
+- Record symptoms.
+- Record energy.
+- Record sleep quality.
+- Write a journal entry.
+- Start a relaxation session.
+
+All activities must be optional.
+
+## Daily message
+
+Display a gentle message.
+
+Examples:
+
+"You deserve a little kindness today."
+
+"Rest is allowed."
+
+"Your feelings are yours. You don't have to explain them."
+
+Avoid messages that assume sadness, anger, mood swings, or menstruation.
+
+## Daily surprise
+
+Show a small optional surprise.
+
+Examples:
+
+- A flower.
+- A love letter.
+- An affirmation.
+- A calming animation.
+- A breathing exercise.
+
+Include a button:
+
+"Open your little surprise."
+
+---
+
+# 7. MENSTRUAL CYCLE TRACKER
+
+This is one of the application's core features.
+
+Create a beautiful, fully interactive monthly calendar.
+
+The calendar must support:
+
+- Previous month.
+- Next month.
+- Current month.
+- Today's date.
+- Period dates.
+- Estimated period dates.
+- Recorded symptoms.
+- Mood indicators.
+- Personal notes.
+- Cycle history.
+
+Use different visual treatments for:
+
+- Actual recorded menstrual days.
+- Estimated future menstrual days.
+- Spotting.
+- Selected dates.
+- Today.
+- Days with journal entries.
+
+Do not use color alone to communicate meaning.
+
+Add labels, tooltips, and accessible descriptions.
+
+## Period recording
+
+Allow users to record:
+
+- Period start date.
+- Period end date.
+- Flow intensity.
+- Spotting.
+- Notes.
+
+Flow options:
+
+- Light.
+- Medium.
+- Heavy.
+- Very heavy.
+
+Allow users to edit their records.
+
+Allow users to delete their records.
+
+Prevent duplicate period entries.
+
+Handle incomplete period records.
+
+Allow a user to record a period that has not ended.
+
+Do not require a woman to enter every day of her cycle.
+
+## Cycle calculation
+
+Calculate:
+
+- Cycle length.
+- Period duration.
+- Previous cycle lengths.
+- Average cycle length.
+- Estimated next period.
+
+Use actual recorded cycle history.
+
+When sufficient history is available, calculate a personalized estimate using recorded cycle lengths.
+
+When insufficient data is available, explain that predictions are not yet personalized.
+
+Do not assume every cycle is 28 days.
+
+Do not force a 28-day cycle.
+
+Do not automatically overwrite recorded dates with predictions.
+
+Do not use period dates to diagnose pregnancy.
+
+Do not claim accurate ovulation or fertility prediction.
+
+Clearly label all future dates as estimates.
+
+## Cycle history
+
+Create a history view containing:
+
+- Previous period start dates.
+- Recorded period durations.
+- Recorded cycle lengths.
+- Flow records.
+- Symptoms.
+- Notes.
+
+Allow users to correct inaccurate historical records.
+
+---
+
+# 8. SYMPTOM AND FLOW TRACKING
+
+Create a dedicated symptom tracking interface.
+
+Allow multiple symptoms per day.
+
+Suggested symptoms:
+
+- Cramps.
+- Headache.
+- Bloating.
+- Back pain.
+- Breast tenderness.
+- Fatigue.
+- Acne.
+- Nausea.
+- Appetite changes.
+- Sleep changes.
+- Other.
+
+Allow users to:
+
+- Select symptoms.
+- Rate severity.
+- Add notes.
+- Edit records.
+- Delete records.
+
+Use a simple severity scale:
+
+1. Mild.
+2. Moderate.
+3. Severe.
+
+Allow users to skip severity.
+
+## Flow tracking
+
+Allow users to record:
+
+- Light flow.
+- Medium flow.
+- Heavy flow.
+- Spotting.
+- No bleeding.
+
+Do not automatically classify spotting as a period.
+
+Allow users to correct their records.
+
+Provide a clear distinction between menstrual bleeding and spotting.
+
+---
+
+# 9. MOOD TRACKER
+
+Create a beautiful, simple mood tracking interface.
+
+Allow multiple moods per day.
+
+Suggested moods:
+
+- Happy.
+- Calm.
+- Excited.
+- Sad.
+- Anxious.
+- Frustrated.
+- Irritable.
+- Lonely.
+- Tired.
+- Overwhelmed.
+- Loved.
+- Grateful.
+- Other.
+
+Allow the user to:
+
+- Record mood.
+- Select multiple emotions.
+- Add a short note.
+- Edit entries.
+- Delete entries.
+- Skip tracking.
+
+Do not automatically associate emotions with menstrual phases.
+
+Do not diagnose PMS or PMDD.
+
+Do not tell the user that hormonal changes are responsible for a particular emotion.
+
+Do not display mood charts that imply causation.
+
+If showing correlations between recorded moods and cycle dates, label them as personal observations and not medical conclusions.
+
+---
+
+# 10. PRIVATE JOURNAL
+
+Create a dedicated private diary.
+
+This is one of the most important features.
+
+The journal should feel like a beautiful personal notebook.
+
+## Journal editor
+
+Allow users to:
+
+- Write a title.
+- Write freely.
+- Select an optional mood.
+- Associate an entry with a date.
+- Save an entry.
+- Edit an entry.
+- Delete an entry.
+- Search entries.
+- Browse entries by date.
+- Export entries.
+
+Use a calm, distraction-free writing interface.
+
+Include optional prompts:
+
+"What is on your mind?"
+
+"What made you smile today?"
+
+"What would you like to let go of?"
+
+"What do you need right now?"
+
+"Write something just for yourself."
+
+Do not force users to answer prompts.
+
+## Saving
+
+Implement persistent saving.
+
+For authenticated users, save journal entries to their private database.
+
+For guest users, save entries locally.
+
+Show a clear saving state.
+
+Show confirmation when saving succeeds.
+
+Do not show a saved confirmation before the actual save completes.
+
+Handle save failures.
+
+Prevent accidental loss of unsaved changes.
+
+## Editing
+
+Allow users to open and edit previous entries.
+
+Preserve the original creation date.
+
+Update the modified date.
+
+## Deleting
+
+Allow users to delete individual entries.
+
+Show a confirmation dialog.
+
+Include:
+
+"Delete this journal entry?"
+
+Explain that deletion cannot be undone.
+
+Provide a delete-all-journal-entries option in the privacy center.
+
+Require confirmation.
+
+## Privacy
+
+Journal entries must never be publicly accessible.
+
+Do not expose journal text in URLs.
+
+Do not send journal contents to third-party analytics.
+
+Do not use journal contents to personalize advertising.
+
+Do not automatically share journal entries.
+
+Do not include journal contents in error logs.
+
+---
+
+# 11. RELAXATION STUDIO
+
+Create a dedicated relaxation experience.
+
+The design should feel peaceful and immersive.
+
+Include:
+
+## Music categories
+
+- Rain sounds.
+- Ocean sounds.
+- Nature sounds.
+- Soft piano.
+- Instrumental relaxation.
+- Sleep ambience.
+- Gentle meditation.
+
+Use audio that is properly licensed or royalty-free.
+
+Do not use copyrighted music without appropriate permission.
+
+## Music player
+
+Implement:
+
+- Play.
+- Pause.
+- Volume.
+- Progress.
+- Track selection.
+- Favorite tracks.
+- Playback state.
+- Sleep timer.
+- Mobile-friendly controls.
+
+Do not autoplay music.
+
+Require a user interaction before audio starts.
+
+Handle audio loading failures.
+
+Display the current track.
+
+Keep playback behavior consistent across navigation.
+
+## Relaxation visuals
+
+Use:
+
+- Gentle rain animation.
+- Floating flowers.
+- Soft stars.
+- Slow-moving clouds.
+- Calm abstract visuals.
+
+Do not use excessive animation.
+
+Respect reduced-motion settings.
+
+## Guided breathing
+
+Create guided breathing sessions.
+
+Include:
+
+- 1-minute breathing.
+- 3-minute breathing.
+- 5-minute breathing.
+
+Use a simple animated breathing circle.
+
+Example:
+
+Breathe in.
+
+Hold gently if comfortable.
+
+Breathe out.
+
+Allow users to pause or stop.
+
+Do not force breath-holding.
+
+Do not present breathing exercises as medical treatment.
+
+---
+
+# 12. LITTLE SURPRISES
+
+Create a delightful surprise section.
+
+The experience should feel warm, playful, beautiful, and optional.
+
+## Surprise categories
+
+### Love letters
+
+Display short, supportive messages.
+
+Examples:
+
+"You deserve love and kindness."
+
+"You don't need to be perfect to be wonderful."
+
+"Your feelings deserve space."
+
+"You are allowed to take things slowly."
+
+### Flowers
+
+Create an interactive flower animation.
+
+Allow users to open a virtual bouquet.
+
+### Affirmations
+
+Display positive messages.
+
+Allow users to save favorites.
+
+Avoid unrealistic promises.
+
+### Cute illustrations
+
+Include carefully selected illustrations:
+
+- Teddy bears.
+- Flowers.
+- Butterflies.
+- Hearts.
+- Stars.
+- Clouds.
+
+Use a consistent visual style.
+
+### Random surprise
+
+Create a button:
+
+"Surprise me."
+
+When clicked, display a random surprise.
+
+Possible results:
+
+- A compliment.
+- A flower.
+- A love letter.
+- A calming activity.
+- A gentle affirmation.
+- A breathing exercise.
+- A cute animation.
+
+Do not repeat the same surprise excessively.
+
+Do not make surprises dependent on menstrual phase.
+
+Do not assume the user is sad or experiencing mood swings.
+
+## Personal messages
+
+Allow users to optionally add their own personal messages.
+
+Allow them to:
+
+- Create a message.
+- Edit a message.
+- Delete a message.
+- Save favorite messages.
+
+Do not require a partner account.
+
+Do not allow partners to access period data or journal entries.
+
+---
+
+# 13. SELF-CARE CENTER
+
+Create a self-care section.
+
+Suggested activities:
+
+- Drink water.
+- Take a break.
+- Listen to calming music.
+- Stretch gently.
+- Rest.
+- Take a warm shower.
+- Write in the journal.
+- Spend time outside.
+- Practice breathing.
+- Do something enjoyable.
+
+Allow users to:
+
+- Select activities.
+- Mark activities complete.
+- Create personal activities.
+- Remove activities.
+- Customize their checklist.
+
+Do not use guilt-based language.
+
+Do not make users feel they failed if they skip an activity.
+
+Use supportive messages:
+
+"Every little moment counts."
+
+"Take what feels helpful and leave the rest."
+
+---
+
+# 14. WOMEN'S HEALTH EDUCATION
+
+Create a dedicated educational section.
+
+Topics:
+
+- Understanding the menstrual cycle.
+- Menstrual flow.
+- Period discomfort.
+- Cycle variation.
+- Tracking symptoms.
+- Sleep and wellbeing.
+- Menstrual hygiene.
+- When to seek medical help.
+
+Use accurate, evidence-informed educational content.
+
+Do not invent medical facts.
+
+Do not provide personalized diagnosis.
+
+Do not prescribe medications.
+
+Do not recommend unverified supplements.
+
+Do not claim to treat:
+
+- PMS.
+- PMDD.
+- PCOS.
+- Endometriosis.
+- Infertility.
+- Hormonal disorders.
+
+Include a clear statement that the application is for wellness tracking and education, not medical diagnosis.
+
+Include appropriate guidance to consult a qualified healthcare professional when symptoms are persistent, severe, or concerning.
+
+Avoid dismissing severe pain or heavy bleeding as normal.
+
+Do not claim that every menstrual cycle is 28 days.
+
+Do not claim that ovulation predictions are reliable contraception.
+
+Do not provide fertility guarantees.
+
+---
+
+# 15. PRIVACY CENTER
+
+Create a dedicated privacy center.
+
+Users must be able to:
+
+- View stored data categories.
+- Export personal records.
+- Delete individual journal entries.
+- Delete period records.
+- Delete mood records.
+- Delete symptom records.
+- Delete all personal data.
+- Manage account settings.
+- Logout.
+- Delete their account.
+
+Provide clear explanations.
+
+Do not use confusing privacy terminology.
+
+Explain the difference between:
+
+- Local device storage.
+- Cloud account storage.
+- Deleted information.
+- Exported information.
+
+If the user deletes their account, delete associated personal records according to the application's documented deletion policy.
+
+Do not retain personal information unnecessarily.
+
+Do not store precise location.
+
+Do not collect contact lists.
+
+Do not collect unnecessary identifying information.
+
+---
+
+# 16. DATABASE DESIGN
+
+Design a clean database schema.
+
+Suggested tables:
+
+profiles
+
+period_records
+
+cycle_settings
+
+daily_moods
+
+symptom_records
+
+journal_entries
+
+favorite_music
+
+favorite_affirmations
+
+self_care_activities
+
+user_preferences
+
+Each user-owned table must include appropriate ownership information.
+
+Use UUID primary keys.
+
+Use timestamps.
+
+Add appropriate foreign keys.
+
+Use database constraints where useful.
+
+Implement Row Level Security.
+
+Every user-owned record must be protected.
+
+Users must only be able to read, create, update, and delete their own records.
+
+Do not rely exclusively on frontend filtering for privacy.
+
+Use authenticated database access.
+
+Do not expose privileged credentials.
+
+For guest mode, create a clearly separate local persistence mechanism.
+
+Do not silently synchronize guest data to an account without the user's explicit consent.
+
+If account migration is implemented, explain what will be transferred and allow the user to confirm.
+
+---
+
+# 17. USER EXPERIENCE REQUIREMENTS
+
+The website must be:
+
+- Responsive.
+- Mobile-first.
+- Accessible.
+- Fast.
+- Easy to understand.
+- Emotionally supportive.
+- Privacy-conscious.
+
+Use proper:
+
+- Loading states.
+- Error states.
+- Empty states.
+- Confirmation dialogs.
+- Success messages.
+- Form validation.
+- Keyboard navigation.
+- Focus management.
+- Accessible labels.
+
+Use readable text.
+
+Avoid excessive popups.
+
+Avoid unnecessary notifications.
+
+Do not display guilt-based reminders.
+
+Do not require mood tracking.
+
+Do not require period tracking to use the relaxation studio.
+
+Do not require cycle information to access the journal.
+
+Allow users to customize the experience.
+
+---
+
+# 18. HOME DASHBOARD PERSONALIZATION
+
+Allow users to personalize:
+
+- Preferred name.
+- Greeting.
+- Theme.
+- Favorite music.
+- Favorite affirmations.
+- Reminder preferences.
+- Calendar display.
+- Mood tracking preference.
+- Self-care activities.
+
+Do not require users to provide sensitive information to personalize the interface.
+
+Do not automatically infer emotional state.
+
+Allow users to disable personalized greetings.
+
+---
+
+# 19. RESPONSIVE DESIGN
+
+Build for:
+
+- Mobile phones.
+- Tablets.
+- Desktop browsers.
+
+Mobile:
+
+- Bottom navigation.
+- Touch-friendly controls.
+- Compact calendar.
+- Full-screen journal editor.
+- Responsive music player.
+- Comfortable spacing.
+
+Desktop:
+
+- Sidebar navigation.
+- Larger calendar.
+- Multi-column dashboard.
+- Comfortable journal writing area.
+
+Do not simply shrink the desktop interface.
+
+Create layouts appropriate to each screen size.
+
+Test the interface at common mobile widths.
+
+---
+
+# 20. FUNCTIONAL REQUIREMENTS
+
+Every major feature must work.
+
+Implement:
+
+- Navigation.
+- Calendar.
+- Period entry.
+- Cycle calculations.
+- Flow tracking.
+- Symptom tracking.
+- Mood tracking.
+- Journal creation.
+- Journal editing.
+- Journal deletion.
+- Journal search.
+- Journal persistence.
+- Music playback.
+- Relaxation sessions.
+- Breathing exercise.
+- Surprise generation.
+- Affirmation favorites.
+- Self-care checklist.
+- Privacy settings.
+- Data export.
+- Data deletion.
+- Authentication.
+- Logout.
+
+Do not create buttons that only display alerts.
+
+Do not use placeholder functionality for core features.
+
+Do not simulate database success.
+
+If a feature requires unavailable external credentials, explain the limitation and provide a safe fallback.
+
+---
+
+# 21. TESTING
+
+After implementation, test the complete application.
+
+Test:
+
+1. Homepage loading.
+2. Navigation.
+3. Mobile navigation.
+4. Calendar month changes.
+5. Period recording.
+6. Period editing.
+7. Period deletion.
+8. Cycle calculations.
+9. Mood recording.
+10. Symptom recording.
+11. Journal creation.
+12. Journal editing.
+13. Journal deletion.
+14. Journal persistence after refresh.
+15. Music playback.
+16. Music pause.
+17. Volume control.
+18. Breathing exercise.
+19. Surprise generation.
+20. Self-care checklist.
+21. Guest mode.
+22. Authentication.
+23. Private database access.
+24. Data export.
+25. Account deletion.
+26. Responsive layout.
+27. Accessibility.
+28. Error handling.
+
+Fix errors before declaring the application complete.
+
+Do not claim that authentication, database persistence, privacy, or audio playback works unless it has actually been implemented and tested.
+
+---
+
+# 22. IMPLEMENTATION PROCESS
+
+Work in the following order.
+
+Phase 1:
+
+Create the design system.
+
+Create the application shell.
+
+Create navigation.
+
+Create the responsive homepage.
+
+Phase 2:
+
+Implement the menstrual calendar.
+
+Implement period recording.
+
+Implement cycle calculations.
+
+Implement cycle history.
+
+Phase 3:
+
+Implement mood tracking.
+
+Implement symptom tracking.
+
+Implement the private journal.
+
+Implement persistence.
+
+Phase 4:
+
+Implement the relaxation studio.
+
+Implement music playback.
+
+Implement guided breathing.
+
+Phase 5:
+
+Implement surprises.
+
+Implement self-care.
+
+Implement wellness education.
+
+Phase 6:
+
+Implement privacy center.
+
+Implement authentication.
+
+Implement database security.
+
+Implement export and deletion.
+
+Phase 7:
+
+Test the entire application.
+
+Fix errors.
+
+Improve visual quality.
+
+Verify mobile responsiveness.
+
+Verify functionality.
+
+---
+
+# 23. FINAL QUALITY EXPECTATIONS
+
+The final product should look like a professionally designed premium wellness website.
+
+It should not look like:
+
+- A generic admin dashboard.
+- A basic CRUD application.
+- A medical hospital portal.
+- A template with pink backgrounds everywhere.
+- A collection of disconnected cards.
+- A static mockup.
+
+The design should be coherent.
+
+The user should immediately understand:
+
+- Where to track her period.
+- Where to record emotions.
+- Where to write privately.
+- Where to relax.
+- Where to discover surprises.
+- Where to control her information.
+
+Prioritize usability over decorative elements.
+
+Prioritize privacy over convenience.
+
+Prioritize emotional support without making assumptions.
+
+Prioritize accurate cycle tracking over visually impressive but misleading predictions.
+
+---
+
+# 24. DELIVERY
+
+Build the actual application.
+
+Do not stop after generating a product specification.
+
+Do not stop after generating the homepage.
+
+Do not provide only a design description.
+
+Implement the application in the available environment.
+
+At the end:
+
+1. Summarize the features that were implemented.
+2. Identify features that are incomplete.
+3. Explain whether Supabase is connected.
+4. Explain whether authentication works.
+5. Explain whether data persists.
+6. Explain what remains to be configured.
+7. Provide the application preview.
+8. Provide the next steps for deployment.
+
+Begin with the application structure and design system, then continue implementing the complete product.
+
+Do not ask unnecessary questions.
+
+Use the product requirements above as the source of truth.
+
+Build HerBloom as a real, functional, beautiful, private, mobile-first women's wellness application.
